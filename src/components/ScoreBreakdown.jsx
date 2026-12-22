@@ -1,4 +1,5 @@
 import { categories } from '../data/profiles.js';
+import { QUESTION_COUNT } from '../data/questions.js';
 
 export default function ScoreBreakdown({ scores, result }) {
   return (
@@ -6,22 +7,58 @@ export default function ScoreBreakdown({ scores, result }) {
       <div className="section-heading-row">
         <div>
           <p className="eyebrow">RINGKASAN JAWABAN</p>
-          <h2 id="score-title">Skor dari 8 pertanyaan</h2>
+          <h2 id="score-title">
+            Skor dari {QUESTION_COUNT} pertanyaan
+          </h2>
         </div>
-        <span className="score-total">8 / 8</span>
+
+        <span className="score-total">
+          {QUESTION_COUNT} / {QUESTION_COUNT}
+        </span>
       </div>
+
       <div className="score-list">
-        {Object.entries(categories).map(([key, profile]) => (
-          <div className="score-item" key={key}>
-            <div className="score-label-row">
-              <span className={result === key ? 'score-label is-result' : 'score-label'}>{profile.label}</span>
-              <span className="score-value">{scores[key]} <span>poin</span></span>
+        {Object.entries(categories).map(([key, profile]) => {
+          const isResult = result === key;
+          const percentage =
+            (scores[key] / QUESTION_COUNT) * 100;
+
+          return (
+            <div className="score-item" key={key}>
+              <div className="score-label-row">
+                <span
+                  className={
+                    isResult
+                      ? 'score-label is-result'
+                      : 'score-label'
+                  }
+                >
+                  {profile.label}
+                  {isResult && (
+                    <span className="score-result-label">
+                      {' '}· Hasil akhir
+                    </span>
+                  )}
+                </span>
+
+                <span className="score-value">
+                  {scores[key]} <span>poin</span>
+                </span>
+              </div>
+
+              <div
+                className="score-track"
+                role="img"
+                aria-label={`${profile.label}: ${scores[key]} dari ${QUESTION_COUNT} poin`}
+              >
+                <span
+                  className={`score-fill ${isResult ? 'is-result' : ''}`}
+                  style={{ width: `${percentage}%` }}
+                />
+              </div>
             </div>
-            <div className="score-track" role="img" aria-label={`${profile.label}: ${scores[key]} dari 8 poin`}>
-              <span className={`score-fill ${result === key ? 'is-result' : ''}`} style={{ width: `${(scores[key] / 8) * 100}%` }} />
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

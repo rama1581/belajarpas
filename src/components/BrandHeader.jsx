@@ -1,10 +1,15 @@
-export default function BrandHeader({ onHome }) {
+export default function BrandHeader() {
   return (
     <header className="brand-header">
-      <button className="brand-mark" type="button" onClick={onHome} aria-label="Kembali ke halaman awal BelajarPas">
-        <span className="brand-name">BelajarPas<span className="brand-period">.</span></span>
-      </button>
-      <span className="header-note">RUANG KECIL UNTUK MENGENAL CARA BELAJAR</span>
+      <div className="brand-mark">
+        <span className="brand-name">
+          BelajarPas<span className="brand-period"></span>
+        </span>
+      </div>
+
+      <span className="header-note">
+        RUANG KECIL UNTUK MENGENAL CARA BELAJAR
+      </span>
     </header>
   );
 }

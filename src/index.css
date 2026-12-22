@@ -1,33 +1,63 @@
 @import "tailwindcss";
-@import "@fontsource/plus-jakarta-sans/400.css";
-@import "@fontsource/plus-jakarta-sans/500.css";
-@import "@fontsource/plus-jakarta-sans/600.css";
-@import "@fontsource/plus-jakarta-sans/700.css";
+
+@import "@fontsource/dm-serif-display/400.css";
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/600.css";
+@import "@fontsource/dm-sans/700.css";
 
 :root {
-  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #282c27;
-  background: #f5f3eb;
+  /* Typography */
+  font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
   font-weight: 400;
-  --paper: #f5f3eb;
-  --paper-light: #fbfaf6;
-  --ink: #282c27;
-  --muted: #5a6058;
-  --muted-strong: #454b44;
-  --line: #d8d6cc;
-  --line-strong: #b9b9ad;
-  --control-border: #858a81;
-  --sage: #e2e8df;
-  --accent: #b64d31;
-  --error: #a33327;
-  --focus: #87402c;
-  --score-neutral: #687b69;
+
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Primary colors */
+  --color-paper: #F5F1E8;
+  --color-paper-light: #FBF9F4;
+  --color-charcoal: #292925;
+  --color-muted: #716B61;
+  --color-muted-strong: #49473F;
+  --color-accent: #A7473D;
+  --color-border: #DED8CC;
+  --color-border-strong: #BDB5A7;
+
+  /* Supporting colors */
+  --color-surface: #E9E1D4;
+  --color-error: #A33327;
+  --color-focus: #87402C;
+  --color-success-muted: #687B69;
+
+  /* Compatibility aliases for existing styles */
+  --paper: var(--color-paper);
+  --paper-light: var(--color-paper-light);
+  --ink: var(--color-charcoal);
+  --muted: var(--color-muted);
+  --muted-strong: var(--color-muted-strong);
+  --line: var(--color-border);
+  --line-strong: var(--color-border-strong);
+  --control-border: #858074;
+  --sage: var(--color-surface);
+  --accent: var(--color-accent);
+  --error: var(--color-error);
+  --focus: var(--color-focus);
+  --score-neutral: var(--color-success-muted);
+
+  /* Layout */
   --content-width: 1080px;
+  --page-max-width: 1440px;
+}
+
+/* Display typography utility */
+.font-display {
+  font-family: var(--font-display);
 }
 
 * {

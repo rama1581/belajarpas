@@ -1,8 +1,9 @@
+
 const option = (category, label) => ({ category, label });
 
 export const questions = [
   {
-    id: 1,
+    id: 'q1',
     prompt: 'Saat mulai mempelajari materi yang benar-benar baru, apa yang biasanya kamu lakukan?',
     options: [
       option('visual', 'Mencari diagram, ilustrasi, atau contoh yang bisa dilihat.'),
@@ -11,7 +12,7 @@ export const questions = [
     ],
   },
   {
-    id: 2,
+    id: 'q2',
     prompt: 'Ketika ingin mengingat kembali materi sebelum ujian, cara mana yang paling sering kamu pilih?',
     options: [
       option('auditory', 'Mengucapkan kembali materi atau mendiskusikannya.'),
@@ -20,7 +21,7 @@ export const questions = [
     ],
   },
   {
-    id: 3,
+    id: 'q3',
     prompt: 'Petunjuk tugas terasa kurang jelas. Apa yang paling membantu untuk memahaminya?',
     options: [
       option('kinesthetic', 'Mencoba langkah pertama sambil melihat apa yang terjadi.'),
@@ -29,7 +30,7 @@ export const questions = [
     ],
   },
   {
-    id: 4,
+    id: 'q4',
     prompt: 'Kamu sedang mempelajari konsep yang cukup rumit. Apa pendekatan yang cenderung kamu gunakan?',
     options: [
       option('visual', 'Menggambar hubungan antarbagian atau membuat bagan.'),
@@ -38,7 +39,7 @@ export const questions = [
     ],
   },
   {
-    id: 5,
+    id: 'q5',
     prompt: 'Dalam sesi belajar bersama, kegiatan mana yang paling membuatmu terlibat?',
     options: [
       option('auditory', 'Mendengarkan penjelasan dan bertukar pendapat.'),
@@ -47,7 +48,7 @@ export const questions = [
     ],
   },
   {
-    id: 6,
+    id: 'q6',
     prompt: 'Saat mengerjakan tugas kelompok, bagian mana yang paling ingin kamu kerjakan?',
     options: [
       option('kinesthetic', 'Membuat prototipe, praktik, atau menjalankan demonstrasi.'),
@@ -56,7 +57,7 @@ export const questions = [
     ],
   },
   {
-    id: 7,
+    id: 'q7',
     prompt: 'Ketika membaca materi yang panjang, apa yang biasanya kamu lakukan agar lebih mudah memahaminya?',
     options: [
       option('visual', 'Menandai bagian penting dan menyusun catatan terstruktur.'),
@@ -65,7 +66,7 @@ export const questions = [
     ],
   },
   {
-    id: 8,
+    id: 'q8',
     prompt: 'Teman meminta bantuan untuk memahami materi. Bagaimana kamu biasanya menjelaskannya?',
     options: [
       option('auditory', 'Menerangkan dengan kata-kata dan mengajak berdiskusi.'),
@@ -74,3 +75,5 @@ export const questions = [
     ],
   },
 ];
+
+export const QUESTION_COUNT = questions.length;
